@@ -1,0 +1,683 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     23393,        673]
+NotebookOptionsPosition[     21288,        629]
+NotebookOutlinePosition[     21678,        645]
+CellTagsIndexPosition[     21635,        642]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData["\[IndentingNewLine]"], "Input",
+ CellChangeTimes->{
+  4.004829790308875*^9},ExpressionUUID->"60f11420-ba3e-4423-a908-\
+be20b21bd7f3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"\[Theta]", "=", 
+     RowBox[{"Pi", "/", "6"}]}], ";"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"data", ":=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"n", ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"Sum", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"-", "1"}], ")"}], "^", 
+                RowBox[{"(", "k", ")"}]}], 
+               RowBox[{"2", "^", 
+                RowBox[{"(", 
+                 RowBox[{"n", "-", "k"}], ")"}]}]}], ",", 
+              RowBox[{"{", 
+               RowBox[{"k", ",", "0", ",", "n"}], "}"}]}], "]"}], ")"}], 
+           RowBox[{"Pi", "/", 
+            RowBox[{"2", "^", 
+             RowBox[{"(", 
+              RowBox[{"n", "+", "1"}], ")"}]}]}]}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"-", "1"}], ")"}], "^", 
+             RowBox[{"(", 
+              RowBox[{"n", "+", "1"}], ")"}]}], ")"}], 
+           RowBox[{"\[Theta]", "/", 
+            RowBox[{"2", "^", 
+             RowBox[{"(", "n", ")"}]}]}]}]}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"n", ",", "1", ",", "10"}], "}"}]}], "]"}]}], ";"}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Show", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"ListPlot", "[", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"n", ",", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"Sum", "[", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{
+                  RowBox[{"(", 
+                   RowBox[{"-", "1"}], ")"}], "^", 
+                  RowBox[{"(", "k", ")"}]}], 
+                 RowBox[{"2", "^", 
+                  RowBox[{"(", 
+                   RowBox[{"n", "-", "k"}], ")"}]}]}], ",", 
+                RowBox[{"{", 
+                 RowBox[{"k", ",", "0", ",", "n"}], "}"}]}], "]"}], ")"}], 
+             RowBox[{"Pi", "/", 
+              RowBox[{"2", "^", 
+               RowBox[{"(", 
+                RowBox[{"n", "+", "1"}], ")"}]}]}]}], "+", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{"-", "1"}], ")"}], "^", 
+               RowBox[{"(", 
+                RowBox[{"n", "+", "1"}], ")"}]}], ")"}], 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{"Pi", "/", "2"}], "-", "\[Theta]"}], ")"}], "/", 
+              RowBox[{"2", "^", 
+               RowBox[{"(", "n", ")"}]}]}]}]}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"n", ",", "1", ",", "10"}], "}"}]}], "]"}], "]"}], ",", 
+      RowBox[{"ListLinePlot", "[", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"n", ",", 
+           RowBox[{"Pi", "/", "3"}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"n", ",", "1", ",", "10"}], "}"}]}], "]"}], "]"}]}], "}"}], 
+    "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Theta]", ",", 
+     RowBox[{"Pi", "/", "10"}], ",", 
+     RowBox[{"Pi", "/", "2"}]}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{4.004829652465543*^9, 4.0048297431369762`*^9}, {
+  4.004829793530048*^9, 4.004829848433858*^9}, {4.004829912406064*^9, 
+  4.004829924564217*^9}, {4.004829966988942*^9, 4.004829976648003*^9}, {
+  4.0048300387283173`*^9, 4.004830096797686*^9}, {4.004830328488446*^9, 
+  4.004830347781691*^9}, {4.0048303938948936`*^9, 4.004830395840713*^9}, {
+  4.004831929593298*^9, 4.004831960050417*^9}, {4.0048321207719517`*^9, 
+  4.004832218653352*^9}, {4.004832266877108*^9, 4.004832267171883*^9}, {
+  4.004832331690873*^9, 4.004832421389452*^9}, {4.004833565260117*^9, 
+  4.004833650123685*^9}, {4.004833744088533*^9, 4.0048338232478447`*^9}, {
+  4.00483387809622*^9, 4.004833884080044*^9}, {4.00483399292898*^9, 
+  4.004834004357307*^9}, {4.004834083599659*^9, 4.0048341493109818`*^9}, {
+  4.004836259968796*^9, 4.004836260200458*^9}, {4.004838923141758*^9, 
+  4.0048389333159122`*^9}},
+ CellLabel->
+  "In[170]:=",ExpressionUUID->"f94587f6-2cbd-4079-8e5d-c6786e27fc27"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`\[Theta]$$ = Rational[1, 10] Pi, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{
+      Hold[$CellContext`\[Theta]$$], Rational[1, 10] Pi, Rational[1, 2] Pi, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    360., {107.29833157516023`, 113.03026516891023`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`\[Theta]$$ = Rational[1, 10] Pi}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> Show[{
+         ListPlot[
+          
+          Table[{$CellContext`n, 
+            Sum[(-1)^$CellContext`k 
+               2^($CellContext`n - $CellContext`k), {$CellContext`k, 
+                0, $CellContext`n}] (Pi/
+              2^($CellContext`n + 1)) + (-1)^($CellContext`n + 1) ((
+               Pi/2 - $CellContext`\[Theta]$$)/
+              2^$CellContext`n)}, {$CellContext`n, 1, 10}]], 
+         ListLinePlot[
+          Table[{$CellContext`n, Pi/3}, {$CellContext`n, 1, 10}]]}], 
+      "Specifications" :> {{$CellContext`\[Theta]$$, Rational[1, 10] Pi, 
+         Rational[1, 2] Pi}}, "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{409.1, {154.9687569901993, 160.7006905839493}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{
+  4.0048297448246717`*^9, {4.004829784279809*^9, 4.004829848897979*^9}, 
+   4.004829925717019*^9, 4.004829978517514*^9, {4.004830050903926*^9, 
+   4.004830097814063*^9}, {4.004830336778084*^9, 4.004830348369869*^9}, 
+   4.004830396316846*^9, {4.0048319311116867`*^9, 4.004831962536882*^9}, {
+   4.0048321217400093`*^9, 4.004832138024351*^9}, {4.004832193739099*^9, 
+   4.00483221952608*^9}, 4.004832268593533*^9, {4.004832336392527*^9, 
+   4.004832421902746*^9}, {4.004833631588088*^9, 4.0048336506016407`*^9}, 
+   4.004833748917745*^9, 4.0048338845217113`*^9, 4.004834108631837*^9, 
+   4.0048341500504503`*^9, {4.004836256150774*^9, 4.004836260738742*^9}, 
+   4.004838975350731*^9},
+ CellLabel->
+  "Out[171]=",ExpressionUUID->"3b7f9571-52eb-4b4c-953f-0f83305e747e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"ListPlot", "[", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Sum", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"-", "1"}], ")"}], "^", 
+           RowBox[{"(", 
+            RowBox[{"k", "+", "1"}], ")"}]}], 
+          RowBox[{"Pi", "/", 
+           RowBox[{"4", "^", "k"}]}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}], "+", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"-", "1"}], ")"}], "^", "n"}], " ", 
+        RowBox[{"\[Theta]", "/", 
+         RowBox[{"4", "^", "n"}]}]}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"n", ",", "1", ",", "10"}], "}"}]}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Theta]", ",", 
+     RowBox[{"Pi", "/", "10"}], ",", 
+     RowBox[{"Pi", "/", "2"}]}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"N", "[", 
+  RowBox[{"Pi", "/", "5"}], "]"}]}], "Input",
+ CellChangeTimes->{{4.004835863724299*^9, 4.004835997236854*^9}, {
+  4.004836053573674*^9, 4.004836191821569*^9}, {4.004836277209025*^9, 
+  4.004836282066609*^9}},ExpressionUUID->"d188a972-c1ae-4743-be42-\
+bf86bae1c07d"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`\[Theta]$$ = 0.7730983938503336, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{
+      Hold[$CellContext`\[Theta]$$], Rational[1, 10] Pi, Rational[1, 2] Pi, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    360., {103.96634179156445`, 109.69827538531445`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`\[Theta]$$ = Rational[1, 10] Pi}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> ListPlot[
+        Table[
+        Sum[(-1)^($CellContext`k + 1) (Pi/4^$CellContext`k), {$CellContext`k, 
+            1, $CellContext`n}] + (-1)^$CellContext`n \
+($CellContext`\[Theta]$$/4^$CellContext`n), {$CellContext`n, 1, 10}]], 
+      "Specifications" :> {{$CellContext`\[Theta]$$, Rational[1, 10] Pi, 
+         Rational[1, 2] Pi}}, "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{409.1, {165.3567672066035, 171.0887008003535}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{
+  4.004835919226293*^9, {4.004835984662714*^9, 4.004835997548764*^9}, {
+   4.00483609287052*^9, 4.004836135938826*^9}, {4.004836166949238*^9, 
+   4.004836192152944*^9}, 4.004836263783249*^9},
+ CellLabel->
+  "Out[163]=",ExpressionUUID->"cc7597e0-1012-47fe-9285-0b7dbe54b160"],
+
+Cell[BoxData["0.6283185307179586`"], "Output",
+ CellChangeTimes->{
+  4.004835919226293*^9, {4.004835984662714*^9, 4.004835997548764*^9}, {
+   4.00483609287052*^9, 4.004836135938826*^9}, {4.004836166949238*^9, 
+   4.004836192152944*^9}, 4.004836263819274*^9},
+ CellLabel->
+  "Out[164]=",ExpressionUUID->"137e4828-06e7-4e03-9e19-84a6743f3513"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{4.004837289278833*^9, 4.0048373027927*^9}, {
+  4.0048380756386957`*^9, 
+  4.004838091722394*^9}},ExpressionUUID->"a32f6d7a-ca66-4172-bae2-\
+d17488b7ed5a"],
+
+Cell[BoxData["77.14285714285715`"], "Output",
+ CellChangeTimes->{4.004837303188004*^9},
+ CellLabel->
+  "Out[165]=",ExpressionUUID->"92b9595f-1498-4fb2-b1b2-dd732440cfea"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"n", ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"Sum", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], "^", 
+            RowBox[{"(", "k", ")"}]}], 
+           RowBox[{"2", "^", 
+            RowBox[{"(", 
+             RowBox[{"n", "-", "k"}], ")"}]}]}], ",", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", "0", ",", "n"}], "}"}]}], "]"}], ")"}], 
+       RowBox[{"Pi", "/", 
+        RowBox[{"2", "^", 
+         RowBox[{"(", 
+          RowBox[{"n", "+", "1"}], ")"}]}]}]}], "+", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"-", "1"}], ")"}], "^", 
+         RowBox[{"(", 
+          RowBox[{"n", "+", "1"}], ")"}]}], ")"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Pi", "/", "2"}], "-", "\[Theta]"}], ")"}], "/", 
+        RowBox[{"2", "^", 
+         RowBox[{"(", "n", ")"}]}]}]}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"n", ",", "1", ",", "10"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{4.0048389885620117`*^9, 4.004838994539013*^9}},
+ CellLabel->
+  "In[172]:=",ExpressionUUID->"a43fca3c-65cd-4379-af40-3a3884868906"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"1", ",", 
+     RowBox[{
+      FractionBox["\[Pi]", "4"], "+", 
+      RowBox[{
+       FractionBox["1", "2"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         FractionBox["\[Pi]", "2"], "-", "\[Theta]"}], ")"}]}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"2", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"3", " ", "\[Pi]"}], "8"], "+", 
+      RowBox[{
+       FractionBox["1", "4"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", 
+          FractionBox["\[Pi]", "2"]}], "+", "\[Theta]"}], ")"}]}]}]}], "}"}], 
+   ",", 
+   RowBox[{"{", 
+    RowBox[{"3", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"5", " ", "\[Pi]"}], "16"], "+", 
+      RowBox[{
+       FractionBox["1", "8"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         FractionBox["\[Pi]", "2"], "-", "\[Theta]"}], ")"}]}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"4", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"11", " ", "\[Pi]"}], "32"], "+", 
+      RowBox[{
+       FractionBox["1", "16"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", 
+          FractionBox["\[Pi]", "2"]}], "+", "\[Theta]"}], ")"}]}]}]}], "}"}], 
+   ",", 
+   RowBox[{"{", 
+    RowBox[{"5", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"21", " ", "\[Pi]"}], "64"], "+", 
+      RowBox[{
+       FractionBox["1", "32"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         FractionBox["\[Pi]", "2"], "-", "\[Theta]"}], ")"}]}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"6", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"43", " ", "\[Pi]"}], "128"], "+", 
+      RowBox[{
+       FractionBox["1", "64"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", 
+          FractionBox["\[Pi]", "2"]}], "+", "\[Theta]"}], ")"}]}]}]}], "}"}], 
+   ",", 
+   RowBox[{"{", 
+    RowBox[{"7", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"85", " ", "\[Pi]"}], "256"], "+", 
+      RowBox[{
+       FractionBox["1", "128"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         FractionBox["\[Pi]", "2"], "-", "\[Theta]"}], ")"}]}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"8", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"171", " ", "\[Pi]"}], "512"], "+", 
+      RowBox[{
+       FractionBox["1", "256"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", 
+          FractionBox["\[Pi]", "2"]}], "+", "\[Theta]"}], ")"}]}]}]}], "}"}], 
+   ",", 
+   RowBox[{"{", 
+    RowBox[{"9", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"341", " ", "\[Pi]"}], "1024"], "+", 
+      RowBox[{
+       FractionBox["1", "512"], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         FractionBox["\[Pi]", "2"], "-", "\[Theta]"}], ")"}]}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"10", ",", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"683", " ", "\[Pi]"}], "2048"], "+", 
+      FractionBox[
+       RowBox[{
+        RowBox[{"-", 
+         FractionBox["\[Pi]", "2"]}], "+", "\[Theta]"}], "1024"]}]}], "}"}]}],
+   "}"}]], "Output",
+ CellChangeTimes->{4.0048385463562403`*^9, 4.0048389954080067`*^9},
+ CellLabel->
+  "Out[172]=",ExpressionUUID->"e765d42b-af30-4d20-9471-eb416a18739d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"Sum", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"-", "1"}], ")"}], "^", 
+        RowBox[{"(", "k", ")"}]}], 
+       RowBox[{"2", "^", 
+        RowBox[{"(", 
+         RowBox[{"n", "-", "k"}], ")"}]}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "0", ",", "n"}], "}"}]}], "]"}], ")"}], 
+   RowBox[{"Pi", "/", 
+    RowBox[{"2", "^", 
+     RowBox[{"(", 
+      RowBox[{"n", "+", "1"}], ")"}]}]}]}], "+", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"-", "1"}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"n", "+", "1"}], ")"}]}], ")"}], 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Pi", "/", "2"}], "-", "\[Theta]"}], ")"}], "/", 
+    RowBox[{"2", "^", 
+     RowBox[{"(", "n", ")"}]}]}]}]}]], "Input",
+ CellChangeTimes->{{4.00483900902407*^9, 4.004839012256119*^9}},
+ CellLabel->
+  "In[173]:=",ExpressionUUID->"62d52113-ddc0-4879-87af-db2805e5c515"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   FractionBox["1", "3"], " ", 
+   SuperscriptBox["2", 
+    RowBox[{
+     RowBox[{"-", "1"}], "-", "n"}]], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     SuperscriptBox[
+      RowBox[{"(", 
+       RowBox[{"-", "1"}], ")"}], "n"], "+", 
+     SuperscriptBox["2", 
+      RowBox[{"1", "+", "n"}]]}], ")"}], " ", "\[Pi]"}], "+", 
+  RowBox[{
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{"-", "1"}], ")"}], 
+    RowBox[{"1", "+", "n"}]], " ", 
+   SuperscriptBox["2", 
+    RowBox[{"-", "n"}]], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     FractionBox["\[Pi]", "2"], "-", "\[Theta]"}], ")"}]}]}]], "Output",
+ CellChangeTimes->{4.004839012758013*^9},
+ CellLabel->
+  "Out[173]=",ExpressionUUID->"f86c8342-8929-4fbb-8983-05f1af6a8bde"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", 
+  RowBox[{
+   RowBox[{
+    FractionBox["1", "3"], " ", 
+    SuperscriptBox["2", 
+     RowBox[{
+      RowBox[{"-", "1"}], "-", "n"}]], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"-", "1"}], ")"}], "n"], "+", 
+      SuperscriptBox["2", 
+       RowBox[{"1", "+", "n"}]]}], ")"}], " ", "\[Pi]"}], "+", 
+   RowBox[{
+    SuperscriptBox[
+     RowBox[{"(", 
+      RowBox[{"-", "1"}], ")"}], 
+     RowBox[{"1", "+", "n"}]], " ", 
+    SuperscriptBox["2", 
+     RowBox[{"-", "n"}]], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      FractionBox["\[Pi]", "2"], "-", "\[Theta]"}], ")"}]}]}], "]"}]], "Input",\
+
+ NumberMarks->False,
+ CellLabel->
+  "In[174]:=",ExpressionUUID->"9b1c8195-c57b-4727-a963-2becabcd3f6e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Limit", "[", 
+  RowBox[{
+   RowBox[{
+    FractionBox["1", "3"], " ", 
+    RowBox[{"(", 
+     RowBox[{"\[Pi]", "-", 
+      RowBox[{
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{"-", 
+          FractionBox["1", "2"]}], ")"}], "n"], " ", "\[Pi]"}]}], ")"}]}], ",", 
+   RowBox[{"n", "->", "Infinity"}]}], "]"}]], "Input",
+ CellChangeTimes->{{4.004839034709934*^9, 4.004839054386935*^9}},
+ CellLabel->
+  "In[175]:=",ExpressionUUID->"bb26f899-8ede-43b0-93e0-42fb8e001ad6"],
+
+Cell[BoxData[
+ FractionBox["\[Pi]", "3"]], "Output",
+ CellChangeTimes->{4.004839054748898*^9},
+ CellLabel->
+  "Out[175]=",ExpressionUUID->"11899c48-bd52-40b9-bc76-320fc37617a7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Limit", "[", 
+  RowBox[{
+   RowBox[{
+    FractionBox["1", "3"], " ", 
+    SuperscriptBox["2", 
+     RowBox[{
+      RowBox[{"-", "1"}], "-", "n"}]], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"-", "1"}], ")"}], "n"], "+", 
+      SuperscriptBox["2", 
+       RowBox[{"1", "+", "n"}]]}], ")"}], " ", "\[Pi]"}], ",", 
+   RowBox[{"n", "->", "Infinity"}]}], "]"}]], "Input",
+ CellChangeTimes->{{4.004838609793836*^9, 4.004838652596387*^9}},
+ CellLabel->
+  "In[169]:=",ExpressionUUID->"0c9c0018-04da-406f-b115-90686e8be8cf"],
+
+Cell[BoxData[
+ FractionBox["\[Pi]", "3"]], "Output",
+ CellChangeTimes->{4.004838610597334*^9, 4.004838653287958*^9},
+ CellLabel->
+  "Out[169]=",ExpressionUUID->"6991e852-02a3-416a-9f4b-8578551b5e33"]
+}, Open  ]]
+},
+WindowSize->{808, 590},
+WindowMargins->{{4, Automatic}, {Automatic, 4}},
+FrontEndVersion->"14.3 for Mac OS X ARM (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"11fc7c4f-24c3-4a3e-be67-270a0990437a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 147, 3, 49, "Input",ExpressionUUID->"60f11420-ba3e-4423-a908-be20b21bd7f3"],
+Cell[CellGroupData[{
+Cell[726, 27, 4453, 117, 213, "Input",ExpressionUUID->"f94587f6-2cbd-4079-8e5d-c6786e27fc27"],
+Cell[5182, 146, 3035, 58, 332, "Output",ExpressionUUID->"3b7f9571-52eb-4b4c-953f-0f83305e747e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8254, 209, 1257, 36, 70, "Input",ExpressionUUID->"d188a972-c1ae-4743-be42-bf86bae1c07d"],
+Cell[9514, 247, 2284, 44, 353, "Output",ExpressionUUID->"cc7597e0-1012-47fe-9285-0b7dbe54b160"],
+Cell[11801, 293, 341, 6, 33, "Output",ExpressionUUID->"137e4828-06e7-4e03-9e19-84a6743f3513"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12179, 304, 201, 4, 29, "Input",ExpressionUUID->"a32f6d7a-ca66-4172-bae2-d17488b7ed5a"],
+Cell[12383, 310, 170, 3, 33, "Output",ExpressionUUID->"92b9595f-1498-4fb2-b1b2-dd732440cfea"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12590, 318, 1308, 41, 70, "Input",ExpressionUUID->"a43fca3c-65cd-4379-af40-3a3884868906"],
+Cell[13901, 361, 3214, 112, 125, "Output",ExpressionUUID->"e765d42b-af30-4d20-9471-eb416a18739d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17152, 478, 1014, 35, 29, "Input",ExpressionUUID->"62d52113-ddc0-4879-87af-db2805e5c515"],
+Cell[18169, 515, 753, 26, 46, "Output",ExpressionUUID->"f86c8342-8929-4fbb-8983-05f1af6a8bde"]
+}, Open  ]],
+Cell[18937, 544, 790, 28, 42, "Input",ExpressionUUID->"9b1c8195-c57b-4727-a963-2becabcd3f6e"],
+Cell[CellGroupData[{
+Cell[19752, 576, 507, 15, 42, "Input",ExpressionUUID->"bb26f899-8ede-43b0-93e0-42fb8e001ad6"],
+Cell[20262, 593, 177, 4, 87, "Output",ExpressionUUID->"11899c48-bd52-40b9-bc76-320fc37617a7"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[20476, 602, 594, 18, 42, "Input",ExpressionUUID->"0c9c0018-04da-406f-b115-90686e8be8cf"],
+Cell[21073, 622, 199, 4, 43, "Output",ExpressionUUID->"6991e852-02a3-416a-9f4b-8578551b5e33"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
