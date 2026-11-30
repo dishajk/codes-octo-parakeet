@@ -24,7 +24,7 @@ int main(){
 
     ofstream file("spiralNaru_continuous.svg");
     file << "<svg xmlns=\"http://www.w3.org/2000/svg\" "
-         << "viewBox=\"-330 -1500 1190 1600 \">\n";
+         << "viewBox=\"-330 -1600 1190 1800 \">\n";
     file << "<g transform=\"scale(1,-1)\">\n";
     for (int k = 100; k > -100; k--)
     {
