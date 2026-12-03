@@ -1,5 +1,6 @@
-// % inkscape spiralNaru_continuous.svg --export-type=pdf --export-background-opacity=0 --export-filename=spiralNaru_continuous.pdf
+// % inkscape spiralNaru_continuous.svg --export-type=png --export-background-opacity=0 --export-filename=spiralNaru_continuous.png
 // pdftoppm -png spiralNaru_continuous.pdf spiralNaru_continuous
+// magick -density 300 spiralNaru_continuous.pdf -transparent white spiralNaru_continuous.png
 #include <iostream>
 #include <complex>
 #include <fstream>
