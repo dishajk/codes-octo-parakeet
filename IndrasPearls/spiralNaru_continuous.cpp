@@ -18,29 +18,105 @@ int main(){
     complex<double> a(0.5*sqrt(3)/2, 0.5/2.0);
     complex<double> newa; 
 
-    ofstream file("spiralNaru_continuous.svg");
-    file << "<svg xmlns=\"http://www.w3.org/2000/svg\" "
-         << "viewBox=\"-400 -1500 1200 1600 \">\n";
-    file << "<g transform=\"scale(1,-1)\">\n";
-    for (int k = 100; k > -100; k--)
-    {
-        double t = static_cast<double>(k)/10;
-        newa = polar(pow(abs(a),t), t*arg(a));
-        double newx = newa.real();
-        double newy = newa.imag();
-        double imageHeight = abs(newa);
+    vector<pair<double, double>> naru_points;
+    ifstream naruPointsFile("naru_points.csv");
 
-        double imageWidth = imageHeight * width / height;
-        double angle = - arg(newa)* 180.0 / M_PI;
-        file << "<image href=\"naru.png\" "
-        << "x=\"" <<  newx - imageWidth / 2 << "\" "
-        << "y=\"" << newy - imageHeight / 2 << "\" "
-        << "width=\"" << imageWidth << "\" "
-        << "height=\"" << imageHeight << "\" "
-        << "opacity=\"" << opacity << "\" "
-        << "transform=\"rotate(" << 90-angle  << " " << newx << " " << newy << ")\"/>\n";
+if (!naruPointsFile.is_open()) {
+    cerr << "Cannot open naru_points.csv" << endl;
+    return 1;
+}
+    string line;
+    while (getline(naruPointsFile, line)) {
+        stringstream ss(line);
+        double x, y;
+        if (ss >> x){
+        char comma;
+        if (ss >> comma && comma == ',' && ss >> y){
+            naru_points.push_back({x, y});
+        } else{
+                        cerr << "Could not parse: " << line << endl;
+        }
+        }
     }
+    naruPointsFile.close();
+    
+    double xmin = naru_points[0].first;
+    double xmax = naru_points[0].first;
+    double ymin = naru_points[0].second;
+    double ymax = naru_points[0].second;
+
+    for (auto p : naru_points) {
+        xmin = min(xmin, p.first);
+        xmax = max(xmax, p.first);
+        ymin = min(ymin, p.second);
+        ymax = max(ymax, p.second);
+    }
+
+    double padding = 10.0;
+    // ofstream file("spiralNaru_continuous.svg");
+    ofstream file("spiralNaru_continuous_test.svg");
+    if (!file.is_open()) {
+    cerr << "Could not create SVG file!" << endl;
+    return 1;
+}
+    file << "<svg xmlns=\"http://www.w3.org/2000/svg\" "
+         << "viewBox=\""
+         <<  xmin-padding << " "
+         << -ymax-padding << " "
+         << xmax-xmin+2*padding << " "
+         << ymax-ymin+2*padding << "\">\n";
+//     cout << "xmin = " << xmin << endl;
+// cout << "xmax = " << xmax << endl;
+// cout << "ymin = " << ymin << endl;
+// cout << "ymax = " << ymax << endl;
+
+// cout << "width = " << xmax - xmin << endl;
+// cout << "height = " << ymax - ymin << endl;
+
+// cout << "viewBox = "
+//      << xmin-padding << " "
+//      << -ymax+padding << " "
+//      << xmax-xmin+2*padding << " "
+//      << ymax-ymin+2*padding << endl;
+
+    file << "<g transform=\"scale(1,-1)\">\n";
+    file << "<g fill=\"#996600\" stroke=\"#996600\">\n";
+
+    for (auto p : naru_points) {
+        file << "<circle cx=\""  << p.first
+        << "\" cy=\"" << p.second
+        << "\" r=\"" << 10 << "\"/>\n";
+
+    }
+
+
+    // for (int k = 100; k > -100; k--)
+    // {
+    //     double t = static_cast<double>(k)/10;
+    //     newa = polar(pow(abs(a),t), t*arg(a));
+    //     double newx = newa.real();
+    //     double newy = newa.imag();
+    //     double imageHeight = abs(newa);
+
+    //     double imageWidth = imageHeight * width / height;
+    //     double angle = - arg(newa)* 180.0 / M_PI;
+    //     file << "<image href=\"naru.png\" "
+    //     << "x=\"" <<  newx - imageWidth / 2 << "\" "
+    //     << "y=\"" << newy - imageHeight / 2 << "\" "
+    //     << "width=\"" << imageWidth << "\" "
+    //     << "height=\"" << imageHeight << "\" "
+    //     << "opacity=\"" << opacity << "\" "
+    //     << "transform=\"rotate(" << 90-angle  << " " << newx << " " << newy << ")\"/>\n";
+    // }
+    // file << "<rect x=\"100\" y=\"-1000\" "
+    //  << "width=\"500\" height=\"500\" "
+    //  << "fill=\"red\"/>\n";
+    file << "</g>\n";
     file << "</g>\n";
     file << "</svg>\n";
     file.close();
+    if (!file) {
+    cerr << "Error writing SVG!" << endl;
+    return 1;
+}
 }
