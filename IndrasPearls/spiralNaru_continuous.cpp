@@ -1,6 +1,7 @@
-// % inkscape spiralNaru_continuous.svg --export-type=png --export-background-opacity=0 --export-filename=spiralNaru_continuous.png
-// pdftoppm -png spiralNaru_continuous.pdf spiralNaru_continuous
-// magick -density 300 spiralNaru_continuous.pdf -transparent white spiralNaru_continuous.png
+// inkscape spiralNaru_continuous_test.svg --export-type=png --export-background-opacity=0 --export-filename=spiralNaru_continuous_test.png
+// inkscape spiralNaru_continuous_test.svg --export-type=pdf --export-background-opacity=0 --export-filename=spiralNaru_continuous_test.pdf
+// pdftoppm -png spiralNaru_continuous_test.pdf spiralNaru_continuous_test
+// magick -density 300 spiralNaru_continuous_test.pdf -transparent white spiralNaru_continuous_test.png
 #include <iostream>
 #include <complex>
 #include <fstream>
@@ -15,8 +16,9 @@ int main(){
     double height=3589.0;
 
     double opacity = 1; 
-    complex<double> a(0.5*sqrt(3)/2, 0.5/2.0);
+    complex<double> a(0.8*sqrt(3)/2.0, 0.8/2.0);
     complex<double> newa; 
+    complex<double> point; 
 
     vector<pair<double, double>> naru_points;
     ifstream naruPointsFile("naru_points.csv");
@@ -61,10 +63,10 @@ if (!naruPointsFile.is_open()) {
 }
     file << "<svg xmlns=\"http://www.w3.org/2000/svg\" "
          << "viewBox=\""
-         <<  xmin-padding << " "
-         << -ymax-padding << " "
-         << xmax-xmin+2*padding << " "
-         << ymax-ymin+2*padding << "\">\n";
+         << -7200 << " "
+         << -10700 << " "
+         << 9000 << " "
+         << 14300 << "\">\n";
 //     cout << "xmin = " << xmin << endl;
 // cout << "xmax = " << xmax << endl;
 // cout << "ymin = " << ymin << endl;
@@ -73,24 +75,38 @@ if (!naruPointsFile.is_open()) {
 // cout << "width = " << xmax - xmin << endl;
 // cout << "height = " << ymax - ymin << endl;
 
-// cout << "viewBox = "
-//      << xmin-padding << " "
-//      << -ymax+padding << " "
-//      << xmax-xmin+2*padding << " "
-//      << ymax-ymin+2*padding << endl;
-
     file << "<g transform=\"scale(1,-1)\">\n";
     file << "<g fill=\"#996600\" stroke=\"#996600\">\n";
 
     for (auto p : naru_points) {
-        file << "<circle cx=\""  << p.first
-        << "\" cy=\"" << p.second
-        << "\" r=\"" << 10 << "\"/>\n";
-
+        point = complex<double>(p.first,p.second);
+    for (int k = 100; k > -100; k--){
+        double t = static_cast<double>(k)/10;
+        newa = point * polar (pow(abs(a),t), t*arg(a));
+        double newx = newa.real();
+        double newy = newa.imag();
+        xmin = min(xmin, newx);
+        xmax = max(xmax, newx);
+        ymin = min(ymin, newy);
+        ymax = max(ymax, newy);
+        if (k < -50){
+        file << "<circle cx=\""  << newx
+        << "\" cy=\"" << newy
+        << "\" r=\"" << -14. - 0.3 *k << "\"/>\n";
+        }else{
+        file << "<circle cx=\""  << newx
+        << "\" cy=\"" << newy
+        << "\" r=\"" << 0.75 - 0.005 *k << "\"/>\n";
+        }
     }
+    }
+cout << "viewBox = "
+     << xmin-padding << " "
+     << -ymax-padding << " "
+     << xmax-xmin+2*padding << " "
+     << ymax-ymin+2*padding << endl;
 
-
-    // for (int k = 100; k > -100; k--)
+// for (int k = 100; k > -100; k--)
     // {
     //     double t = static_cast<double>(k)/10;
     //     newa = polar(pow(abs(a),t), t*arg(a));
