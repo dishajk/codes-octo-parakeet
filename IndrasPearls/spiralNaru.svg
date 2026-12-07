@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -2800 2450 2900 ">
+<g transform="scale(1,-1)">
+<image href="naru.png" x="0.884622" y="-0.883883" width="1.76629" height="1.76777" opacity="1" transform="rotate(-0 1.76777 0)"/>
+<image href="naru.png" x="1.29557" y="-3.53553" width="3.53258" height="3.53553" opacity="1" transform="rotate(30 3.06186 -1.76777)"/>
+<image href="naru.png" x="0.00295531" y="-9.65926" width="7.06516" height="7.07107" opacity="1" transform="rotate(60 3.53553 -6.12372)"/>
+<image href="naru.png" x="-7.06516" y="-21.2132" width="14.1303" height="14.1421" opacity="1" transform="rotate(90 -9.18597e-16 -14.1421)"/>
+<image href="naru.png" x="-28.2725" y="-38.637" width="28.2606" height="28.2843" opacity="1" transform="rotate(120 -14.1421 -24.4949)"/>
+<image href="naru.png" x="-77.2504" y="-56.5685" width="56.5213" height="56.5685" opacity="1" transform="rotate(150 -48.9898 -28.2843)"/>
+<image href="naru.png" x="-169.658" y="-56.5685" width="113.043" height="113.137" opacity="1" transform="rotate(-180 -113.137 9.25267e-15)"/>
+<image href="naru.png" x="-309.002" y="2.84217e-14" width="226.085" height="226.274" opacity="1" transform="rotate(-150 -195.959 113.137)"/>
+<image href="naru.png" x="-452.359" y="165.644" width="452.17" height="452.548" opacity="1" transform="rotate(-120 -226.274 391.918)"/>
+<image href="naru.png" x="-452.17" y="452.548" width="904.34" height="905.097" opacity="1" transform="rotate(-90 1.87708e-13 905.097)"/>
+<image href="naru.png" x="0.756559" y="662.577" width="1808.68" height="1810.19" opacity="1" transform="rotate(-60 905.097 1567.67)"/>
+</g>
+</svg>
