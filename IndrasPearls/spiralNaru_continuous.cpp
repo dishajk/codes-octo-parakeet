@@ -63,10 +63,10 @@ if (!naruPointsFile.is_open()) {
 }
     file << "<svg xmlns=\"http://www.w3.org/2000/svg\" "
          << "viewBox=\""
-         << -7200 << " "
-         << -10700 << " "
-         << 9000 << " "
-         << 14300 << "\">\n";
+         << -2100 << " "
+         << -3100 << " "
+         << 2600 << " "
+         << 4100 << "\">\n";
 //     cout << "xmin = " << xmin << endl;
 // cout << "xmax = " << xmax << endl;
 // cout << "ymin = " << ymin << endl;
@@ -92,7 +92,7 @@ if (!naruPointsFile.is_open()) {
         if (k < -50){
         file << "<circle cx=\""  << newx
         << "\" cy=\"" << newy
-        << "\" r=\"" << -14. - 0.3 *k << "\"/>\n";
+        << "\" r=\"" << -6. - 0.14 *k << "\"/>\n";
         }else{
         file << "<circle cx=\""  << newx
         << "\" cy=\"" << newy
