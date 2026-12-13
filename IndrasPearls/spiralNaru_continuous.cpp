@@ -1,4 +1,4 @@
-// inkscape spiralNaru_continuous_test.svg --export-type=png --export-background-opacity=0 --export-filename=spiralNaru_continuous_test.png
+// inkscape spiralNaru_continuous_galaxy.svg --export-type=png --export-width=1024 --export-background-opacity=0 --export-filename=spiralNaru_continuous_galaxy.png
 // inkscape spiralNaru_continuous_test.svg --export-type=pdf --export-background-opacity=0 --export-filename=spiralNaru_continuous_test.pdf
 // pdftoppm -png spiralNaru_continuous_test.pdf spiralNaru_continuous_test
 // magick -density 300 spiralNaru_continuous_test.pdf -transparent white spiralNaru_continuous_test.png
@@ -16,7 +16,8 @@ int main(){
     double height=3589.0;
 
     double opacity = 1; 
-    complex<double> a(0.8*sqrt(3)/2.0, 0.8/2.0);
+    // complex<double> a(0.8*sqrt(3)/2.0, 0.8/2.0);
+    complex<double> a(1.0, 0.4);
     complex<double> newa; 
     complex<double> point; 
 
@@ -56,17 +57,17 @@ if (!naruPointsFile.is_open()) {
 
     double padding = 10.0;
     // ofstream file("spiralNaru_continuous.svg");
-    ofstream file("spiralNaru_continuous_test.svg");
+    ofstream file("spiralNaru_continuous_galaxy.svg");
     if (!file.is_open()) {
     cerr << "Could not create SVG file!" << endl;
     return 1;
 }
     file << "<svg xmlns=\"http://www.w3.org/2000/svg\" "
          << "viewBox=\""
-         << -2100 << " "
-         << -3100 << " "
-         << 2600 << " "
-         << 4100 << "\">\n";
+         << -600 << " "
+         << -500 << " "
+         << 900 << " "
+         << 1250 << "\">\n";
 //     cout << "xmin = " << xmin << endl;
 // cout << "xmax = " << xmax << endl;
 // cout << "ymin = " << ymin << endl;
@@ -89,15 +90,15 @@ if (!naruPointsFile.is_open()) {
         xmax = max(xmax, newx);
         ymin = min(ymin, newy);
         ymax = max(ymax, newy);
-        if (k < -50){
+        // if (k < -50){
+        // file << "<circle cx=\""  << newx
+        // << "\" cy=\"" << newy
+        // << "\" r=\"" << -6. - 0.14 *k << "\"/>\n";
+        // }else{
         file << "<circle cx=\""  << newx
         << "\" cy=\"" << newy
-        << "\" r=\"" << -6. - 0.14 *k << "\"/>\n";
-        }else{
-        file << "<circle cx=\""  << newx
-        << "\" cy=\"" << newy
-        << "\" r=\"" << 0.75 - 0.005 *k << "\"/>\n";
-        }
+        << "\" r=\"" << 0.3 + 0.002 * k << "\"/>\n";
+        // }
     }
     }
 cout << "viewBox = "
