@@ -1,4 +1,4 @@
-// inkscape inverting_in_a_circle.svg --export-type=png --export-width=2048 --export-background-opacity=0 --export-filename=inverting_in_a_circle.png
+// inkscape inverting_in_a_circle_2.svg --export-type=png --export-width=2048 --export-background-opacity=0 --export-filename=inverting_in_a_circle_2.png
 
 #include <iostream>
 
@@ -12,7 +12,7 @@
 using namespace std;
 
 complex<double> centre(-100.0, -100.0);
-double radius = 500.0;
+double radius = 400.0;
 
 complex<double> inversion(complex<double> z)
 {
@@ -22,10 +22,9 @@ complex<double> inversion(complex<double> z)
 int main(){
     complex<double> point; 
     complex<double> z(0.5*sqrt(3)/2, 0.5/2.0);
-    cout << z << "\t" << inversion(z) << "\n";
 
     vector<pair<double, double>> naru_points;
-    ifstream naruPointsFile("naru_points.csv");
+    ifstream naruPointsFile("naru_points_all.csv");
 
 if (!naruPointsFile.is_open()) {
     cerr << "Cannot open naru_points.csv" << endl;
@@ -60,7 +59,7 @@ if (!naruPointsFile.is_open()) {
 
     double padding = 20.0;
 
-    ofstream file("inverting_in_a_circle.svg");
+    ofstream file("inverting_in_a_circle_2.svg");
     
 if (!file.is_open()) {
     cerr << "Could not create SVG file!" << endl;
@@ -68,10 +67,10 @@ if (!file.is_open()) {
 }
     file << "<svg xmlns=\"http://www.w3.org/2000/svg\" "
         << "viewBox=\""
-         << -16 << " "
-         << -1115 << " "
-         << 1033 << " "
-         << 1121 << "\">\n";
+         << -17 << " "
+         << -696 << " "
+         << 671 << " "
+         << 707 << "\">\n";
     file << "<g transform=\"scale(1,-1)\">\n";
     file << "<circle r=\""
     << radius <<
@@ -89,16 +88,26 @@ if (!file.is_open()) {
                 xmax = max(xmax, newx);
                 ymin = min(ymin, newy);
                 ymax = max(ymax, newy);
-        file << "<circle cx=\""  << newx
+        
+        if (abs(point) < radius){
+            file << "<circle cx=\""  << newx
         << "\" cy=\"" << newy
-        << "\" r=\"" << pow(abs(point),1.2)/1000 << "\"/>\n";
-        cout << pow(abs(point),1.2)/1000 <<"\n";
+        << "\" r=\"" << 1 << "\"/>\n";
+        } else if (abs(point) < 1.5 *radius ) {
+            file << "<circle cx=\""  << newx
+        << "\" cy=\"" << newy
+        << "\" r=\"" << 2 << "\"/>\n";
+        } else {
+            file << "<circle cx=\""  << newx
+        << "\" cy=\"" << newy
+        << "\" r=\"" << 4 << "\"/>\n";
+        }
 // file << "<line x1=\"" << centre.real() << "\" y1=\"" << centre.imag() << "\" x2=\"" << inversion(point).real() << "\" y2=\"" << inversion(point).imag() << "\" style=\"stroke:red;stroke-width:0.5\" />";
         point = inversion(point);
                 }
             }
     cout << "viewBox = "
-     << xmin-padding << " "
+     << (xmin-padding) << " "
      << -ymax-padding << " "
      << xmax-xmin+2*padding << " "
      << ymax-ymin+2*padding << endl;
